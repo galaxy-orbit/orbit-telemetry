@@ -70,8 +70,10 @@ export class MetricsMiddleware {
   }
 
   private normalizePath(path: string): string {
+    // Normalize UUID segments before numeric ones: otherwise the leading
+    // hex digits of a UUID (e.g. "550e8400") match the numeric pattern first.
     return path
-      .replace(/\/\d+/g, '/:id')
-      .replace(/\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, '/:uuid');
+      .replace(/\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, '/:uuid')
+      .replace(/\/\d+/g, '/:id');
   }
 }

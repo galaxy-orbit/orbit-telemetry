@@ -72,6 +72,7 @@ describe('Tracer — batching and export', () => {
       batchSize: 3,
       exporter: {
         export: async (spans: any[]) => { exported.push(...spans); },
+        shutdown: async () => {},
       },
     });
 
@@ -86,7 +87,7 @@ describe('Tracer — batching and export', () => {
     const exported: any[] = [];
     const tracer = new Tracer({
       name: 'flush-svc',
-      exporter: { export: async (spans: any[]) => { exported.push(...spans); } },
+      exporter: { export: async (spans: any[]) => { exported.push(...spans); }, shutdown: async () => {} },
     });
 
     tracer.startSpan('early').end();
@@ -100,7 +101,7 @@ describe('Tracer — batching and export', () => {
     const tracer = new Tracer({
       name: 'sampled-svc',
       sampler: { shouldSample: () => false },
-      exporter: { export: async (spans: any[]) => { exported.push(...spans); } },
+      exporter: { export: async (spans: any[]) => { exported.push(...spans); }, shutdown: async () => {} },
     });
 
     tracer.startSpan('dropped').end();

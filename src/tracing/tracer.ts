@@ -105,7 +105,20 @@ export class Tracer implements ITracer {
         const result = callback(span);
         
         if (result instanceof Promise) {
-          return result.finally(() => span.end()) as unknown as T;
+          return result.then(
+            (value) => {
+              span.end();
+              return value;
+            },
+            (error) => {
+              span.setStatus({
+                code: 2,
+                message: error instanceof Error ? error.message : String(error),
+              });
+              span.end();
+              throw error;
+            }
+          ) as unknown as T;
         }
         
         span.end();

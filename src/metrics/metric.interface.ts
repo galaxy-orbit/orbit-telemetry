@@ -37,17 +37,29 @@ export interface Metric {
 
 export interface Counter extends Metric {
   inc(labels?: MetricLabels, value?: number): void;
+  get(): number;
+  labels(labels: MetricLabels): { inc: (value?: number) => void };
 }
 
 export interface Gauge extends Metric {
   set(labels: MetricLabels | number, value?: number): void;
   inc(labels?: MetricLabels, value?: number): void;
   dec(labels?: MetricLabels, value?: number): void;
+  get(): number;
+  labels(labels: MetricLabels): {
+    set: (value: number) => void;
+    inc: (value?: number) => void;
+    dec: (value?: number) => void;
+  };
 }
 
 export interface Histogram extends Metric {
   observe(labels: MetricLabels | number, value?: number): void;
   startTimer(labels?: MetricLabels): () => number;
+  labels(labels: MetricLabels): {
+    observe: (value: number) => void;
+    startTimer: () => () => number;
+  };
 }
 
 export interface Summary extends Metric {
