@@ -1,6 +1,6 @@
 {
   "name": "@galaxy-stack/orbit-telemetry",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "description": "Telemetry and observability for Orbit - metrics, tracing, and health monitoring",
   "type": "module",
   "main": "./dist/index.js",
@@ -20,8 +20,8 @@
     "changeset": "changeset"
   },
   "dependencies": {
-    "@galaxy-stack/orbit-core": "^0.3.0",
-    "@galaxy-stack/orbit-common": "^0.2.0"
+    "@galaxy-stack/orbit-core": "^0.4.0",
+    "@galaxy-stack/orbit-common": "^0.3.0"
   },
   "devDependencies": {
     "@types/bun": "latest",
@@ -33,7 +33,18 @@
   "peerDependencies": {
     "reflect-metadata": "^0.2.0"
   },
+  "keywords": [
+    "orbit",
+    "bun",
+    "telemetry",
+    "metrics",
+    "tracing",
+    "health"
+  ],
   "author": "Orbit Team",
+  "sideEffects": [
+    "./dist/index.js"
+  ],
   "license": "MIT",
   "publishConfig": {
     "access": "public"
